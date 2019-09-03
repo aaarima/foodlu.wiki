@@ -51,31 +51,6 @@ TV series and Movies are split into two different sets of tables.
 - Index on `network_id` 
 - Index on `title` for searching
 
-
-## series_extras
-| Column Name | Data Type | Details |
-|:-----------|:-----------:|:-----------:|
-| id | integer | not null, primary key |
-| title | string | not null |
-| description | text | not null |
-| series_id | integer | not null |
-
-##### Other Details
-- `series_id` references `series`
-- Index on `series_id` 
-- Index on `title` for searching
-
-## series_watchlist
-| Column Name | Data Type | Details |
-|:-----------|:-----------:|:-----------:|
-| id | integer | not null, primary key |
-| user_id | integer | not null |
-| series_id | text | not null |
-
-##### Other Details
-- Index on `user_id`
-- Index on `series_id`
-
 ## network
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
@@ -109,29 +84,32 @@ TV series and Movies are split into two different sets of tables.
 - Index on `movie_id`
 - Index on `title` for searching
 
-## movie_extras
+## extras
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
 | id | integer | not null, primary key |
 | title | string | not null |
 | description | text | not null |
-| movie_id | integer | not null |
+| extrable_id | integer | not null |
+| extrable_type | string | not null |
 
 ##### Other Details
-- `movie_id` references `movies`
-- Index on `movie_id`
+- `extrable` is a polymorphic association connecting both the `movies` and `series` tables. 
+- Index on `[:extrable_id, :extrable_type]`
 - Index on `title` for searching
 
-## movies_watchlist
+## watchlist
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
 | id | integer | not null, primary key |
 | user_id | integer | not null |
-| movie_id | text | not null |
+| listable_id | integer | not null |
+| listable_type | string | not null |
 
 ##### Other Details
 - Index on `user_id`
-- Index on `movie_id`
+- Index on `[:listable_id, :listable_type]`
+- `listable` is a polymorphic association connecting the series and movies tables
 
 
 
