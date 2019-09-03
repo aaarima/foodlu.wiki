@@ -65,6 +65,17 @@ TV series and Movies are split into two different sets of tables.
 - Index on `series_id` 
 - Index on `title` for searching
 
+## series_watchlist
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| user_id | integer | not null |
+| series_id | text | not null |
+
+##### Other Details
+- Index on `user_id`
+- Index on `series_id`
+
 ## network
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
@@ -110,6 +121,17 @@ TV series and Movies are split into two different sets of tables.
 - `movie_id` references `movies`
 - Index on `movie_id`
 - Index on `title` for searching
+
+## movies_watchlist
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| user_id | integer | not null |
+| movie_id | text | not null |
+
+##### Other Details
+- Index on `user_id`
+- Index on `movie_id`
 
 
 
