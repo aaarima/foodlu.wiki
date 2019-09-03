@@ -42,7 +42,7 @@ TV series and Movies are split into two different sets of tables.
 | id | integer | not null, primary key |
 | title | string | not null |
 | description | text | not null |
-| content rating | string | not null |
+| content_rating | string | not null |
 | network_id | integer | not null |
 | year | integer | not null |
 
@@ -80,7 +80,7 @@ TV series and Movies are split into two different sets of tables.
 | id | integer | not null, primary key |
 | title | string | not null |
 | description | text | not null |
-| content rating | string | not null |
+| content_rating | string | not null |
 | year | integer | not null | 
 
 ##### Other Details
