@@ -1,0 +1,118 @@
+# Tables
+Database: PostgreSQL
+
+TV series and Movies are split into two different sets of tables.
+
+## users
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| username | string | not null |
+| email | string | not null |
+| password_digest | string | not null |
+| session_token | string | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
+
+##### Other Details
+- Index on `username, unique: true`
+- Index on `email, unique: true`
+- Index on `session_token, unique: true`
+
+## episodes
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | text | not null |
+| length | integer | not null |
+| season_number | integer | not null |
+| episode_number | integer | not null |
+| series_id | integer | not null |  
+
+##### Other Details
+- `length` is in seconds.
+- Index on `name` for search feature
+- Index on `series_id` 
+- `series_id` references `series`
+
+## series
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | text | not null |
+| content rating | string | not null |
+| network_id | integer | not null |
+| year | integer | not null |
+
+##### Other Details
+- `network_id` references `networks`
+- Index on `network_id` 
+- Index on `title` for searching
+
+
+## series_extras
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | text | not null |
+| series_id | integer | not null |
+
+##### Other Details
+- `series_id` references `series`
+- Index on `series_id` 
+- Index on `title` for searching
+
+## network
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| name | string | not null |
+
+##### Other Details
+- Index on `title` for searching
+
+## movies
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | text | not null |
+| content rating | string | not null |
+| year | integer | not null | 
+
+##### Other Details
+- Index on `title` for searching
+
+## trailers
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| movie_id | integer | not null |
+
+##### Other Details
+- `movie_id` references `movies`
+- Index on `movie_id`
+- Index on `title` for searching
+
+## movie_extras
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | text | not null |
+| movie_id | integer | not null |
+
+##### Other Details
+- `movie_id` references `movies`
+- Index on `movie_id`
+- Index on `title` for searching
+
+
+
+
+
+ 
