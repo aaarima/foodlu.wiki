@@ -58,7 +58,7 @@ TV series and Movies are split into two different sets of tables.
 | name | string | not null |
 
 ##### Other Details
-- Index on `title` for searching
+- Index on `name` for searching
 
 ## movies
 | Column Name | Data Type | Details |
