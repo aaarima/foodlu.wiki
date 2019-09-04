@@ -7,7 +7,9 @@
                 title: "cool movie 4",
                 description: "its a cool movie",
                 content_rating: "PG",
-                year: 1999
+                year: 1999,
+                extras: [1],
+                trailers: [1]
             }
         },
         trailers: {
@@ -40,7 +42,9 @@
                 description: "who doesnt want to hang with their homies?",
                 content_rating: "TVXQ",
                 network_id: 1,
-                year: 1420
+                year: 1420,
+                episodes: [1],
+                extras: []
             }
         },
         episodes: {
@@ -69,6 +73,6 @@
     errors: {
         login: ["Incorrect username/password combination"],
     },
-    session: { currentUserId: 1 }
+    session: { currentUserId: 1}
 }
 ```
