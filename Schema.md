@@ -28,7 +28,9 @@ TV series and Movies are split into two different sets of tables.
 | length | integer | not null |
 | season_number | integer | not null |
 | episode_number | integer | not null |
-| series_id | integer | not null |  
+| series_id | integer | not null | 
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null | 
 
 ##### Other Details
 - `length` is in seconds.
@@ -45,6 +47,8 @@ TV series and Movies are split into two different sets of tables.
 | content_rating | string | not null |
 | network_id | integer | not null |
 | year | integer | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - `network_id` references `networks`
@@ -56,6 +60,8 @@ TV series and Movies are split into two different sets of tables.
 |:-----------|:-----------:|:-----------:|
 | id | integer | not null, primary key |
 | name | string | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - Index on `name` for searching
@@ -68,6 +74,8 @@ TV series and Movies are split into two different sets of tables.
 | description | text | not null |
 | content_rating | string | not null |
 | year | integer | not null | 
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - Index on `title` for searching
@@ -78,6 +86,8 @@ TV series and Movies are split into two different sets of tables.
 | id | integer | not null, primary key |
 | title | string | not null |
 | movie_id | integer | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - `movie_id` references `movies`
@@ -92,6 +102,8 @@ TV series and Movies are split into two different sets of tables.
 | description | text | not null |
 | extrable_id | integer | not null |
 | extrable_type | string | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - `extrable` is a polymorphic association connecting both the `movies` and `series` tables. 
@@ -105,6 +117,8 @@ TV series and Movies are split into two different sets of tables.
 | user_id | integer | not null |
 | listable_id | integer | not null |
 | listable_type | string | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
 
 ##### Other Details
 - Index on `user_id`
