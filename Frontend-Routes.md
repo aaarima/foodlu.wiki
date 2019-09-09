@@ -10,7 +10,7 @@ This website can done in two pages.
     - GenreShow
 - `/search`
     - SearchBar
-- `series/:series_id/episode/:episode_id`
+- `series/:seriesId/episode/:episodeId`
     - EpisodeShow
 - `/series`
     - SeriesShow
@@ -22,6 +22,7 @@ This website can done in two pages.
     - MovieShow
 - `/kids`
     - GenreShow
+    - This one is a bit different. For some reason on the hulu main site, it is listed as its own page which is reflected on the nav menu. 
 - `/mystuff`
     - WatchlistIndex
 - `/signin`
