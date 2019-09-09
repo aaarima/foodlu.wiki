@@ -120,6 +120,7 @@ TV series and Movies are split into two different sets of tables.
 | updated_at | timestamp | not null |
 ##### Other Details
 - Index on `user_id`
+- Index on `[:title, :user_id], unique: true`
 
 ## watchlist_videos
 | Column Name | Data Type | Details |
