@@ -1,4 +1,5 @@
 # MVP List
+Site Description: Godzillu is a video streaming site that is designed to reflect the functionality and layout of `hulu.com` with a godzilla theme.
 
 ## 1. Hosting on Heroku
 
