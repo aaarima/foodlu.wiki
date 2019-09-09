@@ -28,7 +28,7 @@ TV series and Movies are split into two different sets of tables.
 | length | integer | not null |
 | season_number | integer | not null |
 | episode_number | integer | not null |
-| series_id | integer | not null | 
+| series_id | integer | not null, foreign key | 
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null | 
 
@@ -45,7 +45,7 @@ TV series and Movies are split into two different sets of tables.
 | title | string | not null |
 | description | text | not null |
 | content_rating | string | not null |
-| network_id | integer | not null |
+| network_id | integer | not null, foreign key |
 | year | integer | not null |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
@@ -85,7 +85,7 @@ TV series and Movies are split into two different sets of tables.
 |:-----------|:-----------:|:-----------:|
 | id | integer | not null, primary key |
 | title | string | not null |
-| movie_id | integer | not null |
+| movie_id | integer | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
@@ -100,8 +100,8 @@ TV series and Movies are split into two different sets of tables.
 | id | integer | not null, primary key |
 | title | string | not null |
 | description | text | not null |
-| extrable_id | integer | not null |
-| extrable_type | string | not null |
+| extrable_id | integer | not null, foreign key |
+| extrable_type | string | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
@@ -110,20 +110,28 @@ TV series and Movies are split into two different sets of tables.
 - Index on `[:extrable_id, :extrable_type]`
 - Index on `title` for searching
 
-## watchlist
+## watchlists
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
 | id | integer | not null, primary key |
-| user_id | integer | not null |
-| listable_id | integer | not null |
-| listable_type | string | not null |
+| title | string | not null |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
+
+## watchlist_videos
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| id | integer | not null, primary key |
+| watchlist_id | integer | not null, , foreign key |
+| watchable_id | integer | not null, foreign key |
+| watchable_type | string | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
 ##### Other Details
-- Index on `user_id`
+- Index on `watchlist_id`
 - Index on `[:listable_id, :listable_type]`
-- `listable` is a polymorphic association connecting the series and movies tables
+- `watchable` is a polymorphic association connecting the series and movies tables
 
 
 
