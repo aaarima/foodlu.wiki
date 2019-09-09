@@ -2,6 +2,11 @@
 
 Restful routes for the backend.
 
+# HTML
+## `GET /`
+Gets main page.
+
+# API Endpoints
 ## users
 #### `GET /api/users`
 - returns user info
