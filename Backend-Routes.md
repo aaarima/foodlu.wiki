@@ -1,5 +1,3 @@
-# Backend Routes
-
 Restful routes for the backend.
 
 # HTML
