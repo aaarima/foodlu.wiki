@@ -7,7 +7,6 @@ TV series and Movies are split into two different sets of tables.
 | Column Name | Data Type | Details |
 |:-----------|:-----------:|:-----------:|
 | `id` | integer | not null, primary key |
-| `username` | string | not null |
 | `email` | string | not null |
 | `password_digest` | string | not null |
 | `session_token` | string | not null |
@@ -15,7 +14,6 @@ TV series and Movies are split into two different sets of tables.
 | `updated_at` | timestamp | not null |
 
 ##### Other Details
-- Index on `username, unique: true`
 - Index on `email, unique: true`
 - Index on `session_token, unique: true`
 
