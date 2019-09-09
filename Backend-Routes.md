@@ -3,8 +3,9 @@
 Restful routes for the backend.
 
 # HTML
-## `GET /`
-Gets main page.
+## main page
+#### `GET /`
+returns html for static page
 
 # API Endpoints
 ## users
