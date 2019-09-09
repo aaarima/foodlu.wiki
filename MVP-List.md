@@ -23,9 +23,10 @@ Site Description: Godzillu is a video streaming site that is designed to reflect
 - possible videos should popup when typing in search
 - there is an advanced search which can filter by genre/network
 
-## 6. Watchlist (1 day)
+## 6. Watchlist (CRUD) (1 day)
+- Can create different watchlists with different titles. 
 - Users should be able to add and remove videos to a watchlist through the video view page.
-- Watchlist should include but separate out into sections Movies/TV series
+- Watchlist should include but separate out into sections Movies/TV series. There is no particular ordering of videos in watchlists. 
 
 ## 7. Production Readme (.5 days)
 
