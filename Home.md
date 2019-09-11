@@ -2,7 +2,7 @@ Welcome to the Foodlu wiki!
 
 [Placeholder link to website]()
 
-# Godzillu Contents
+# Foodlu Contents
 - [MVP List](https://github.com/aaarima/Godzillu/wiki/MVP-List)
 - [Schema](https://github.com/aaarima/Foodlu/wiki/Schema)
 - [Sample State](https://github.com/aaarima/Foodlu/wiki/Sample-State)
