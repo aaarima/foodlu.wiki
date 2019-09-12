@@ -118,7 +118,7 @@ TV series and Movies are split into two different sets of tables.
 |:-----------|:-----------:|:-----------:|
 | `id` | integer | not null, primary key |
 | `title` | string | not null |
-| `description` | integer | not null, foreign key |
+| `description` | integer | not null |
 | `created_at` | timestamp | not null |
 | `updated_at` | timestamp | not null |
 ##### Other Details
@@ -164,8 +164,3 @@ TV series and Movies are split into two different sets of tables.
 - Index on `watchlist_id`
 - Index on `[:listable_id, :listable_type]`
 - `watchable` is a polymorphic association connecting the `series` and `movies` tables
-
-
-
-
-
