@@ -8,6 +8,11 @@ TV series and Movies are split into two different sets of tables.
 |:-----------|:-----------:|:-----------:|
 | `id` | integer | not null, primary key |
 | `email` | string | not null |
+| `first_name` | string | not null |
+| `middle_initial` | string | not null |
+| `last_name` | string | not null |
+| `age` | integer | not null |
+| `gender` | string | not null |
 | `password_digest` | string | not null |
 | `session_token` | string | not null |
 | `created_at` | timestamp | not null |
