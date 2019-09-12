@@ -31,14 +31,14 @@ TV series and Movies are split into two different sets of tables.
 | `length` | integer | not null |
 | `season_number` | integer | not null |
 | `episode_number` | integer | not null |
-| `series_id` | integer | not null, foreign key | 
+| `series_id` | integer | not null, foreign key |
 | `created_at` | timestamp | not null |
-| `updated_at` | timestamp | not null | 
+| `updated_at` | timestamp | not null |
 
 ##### Other Details
 - `length` is in seconds.
 - Index on `name` for search feature
-- Index on `series_id` 
+- Index on `series_id`
 - `series_id` references `series`
 
 ## `series`
@@ -55,7 +55,7 @@ TV series and Movies are split into two different sets of tables.
 
 ##### Other Details
 - `network_id` references `networks`
-- Index on `network_id` 
+- Index on `network_id`
 - Index on `title` for searching
 
 ## `network`
@@ -76,7 +76,7 @@ TV series and Movies are split into two different sets of tables.
 | `title` | string | not null |
 | `description` | text | not null |
 | `content_rating` | string | not null |
-| `year` | integer | not null | 
+| `year` | integer | not null |
 | `created_at` | timestamp | not null |
 | `updated_at` | timestamp | not null |
 
@@ -109,9 +109,34 @@ TV series and Movies are split into two different sets of tables.
 | `updated_at` | timestamp | not null |
 
 ##### Other Details
-- `extrable` is a polymorphic association connecting both the `movies` and `series` tables. 
+- `extrable` is a polymorphic association connecting both the `movies` and `series` tables.
 - Index on `[:extrable_id, :extrable_type]`
 - Index on `title` for searching
+
+## `genres`
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| `id` | integer | not null, primary key |
+| `title` | string | not null |
+| `description` | integer | not null, foreign key |
+| `created_at` | timestamp | not null |
+| `updated_at` | timestamp | not null |
+##### Other Details
+- Index on `title`
+
+## `genre_joins`
+| Column Name | Data Type | Details |
+|:-----------|:-----------:|:-----------:|
+| `id` | integer | not null, primary key |
+| `genre_id` | integer | not null, , foreign key |
+| `watchable_id` | integer | not null, foreign key |
+| `watchable_type` | string | not null, foreign key |
+| `created_at` | timestamp | not null |
+| `updated_at` | timestamp | not null |
+#### Other Details
+- Index on `genre_id`
+- `watchable` is a polymorphic association connecting the `series` and `movies` tables.
+
 
 ## `watchlists`
 | Column Name | Data Type | Details |
@@ -138,10 +163,9 @@ TV series and Movies are split into two different sets of tables.
 ##### Other Details
 - Index on `watchlist_id`
 - Index on `[:listable_id, :listable_type]`
-- `watchable` is a polymorphic association connecting the series and movies tables
+- `watchable` is a polymorphic association connecting the `series` and `movies` tables
 
 
 
 
 
- 
