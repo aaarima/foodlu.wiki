@@ -37,7 +37,7 @@ TV series and Movies are split into two different sets of tables.
 
 ##### Other Details
 - `length` is in seconds.
-- Index on `name` for search feature
+- Index on `title` for search feature
 - Index on `series_id`
 - `series_id` references `series`
 
